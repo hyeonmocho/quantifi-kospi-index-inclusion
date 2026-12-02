@@ -24,5 +24,7 @@
   "h2_market_inputs": "FnGuide 1120 close, adjusted close, turnover and listed shares",
   "h2_cap": "Unadjusted close times same-session shares",
   "historical_prefix": "Existing audited inputs through June 2026",
-  "parameter_selection": "Standalone IS CD91-adjusted Sharpe, applied unchanged to OOS; four entries fixed"
+  "parameter_selection": "Standalone IS CD91-adjusted Sharpe, applied unchanged to OOS; four entries fixed",
+  "risk_free": "fixed 2% p.a., ACT/365 for every Sharpe ratio (restated 2026-12-02); CD91 values kept as sharpe_cd91",
+  "rf2_parameter_check": "With rf 2% the IS grid ranks KOSPI100 alpha=1.0/limit 0.2 (0.5216) just above alpha=1.0/unbounded (0.5200). Saved ledgers are the unbounded run; a +-0.2 replay needs the full engine in the original project (rf2_rerun_20261127.py --select --replay)."
 }
