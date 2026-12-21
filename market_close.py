@@ -22,6 +22,15 @@ def sessions_after(day):
     dates = pd.to_datetime(response.json()['chart']['result'][0]['timestamp'],unit='s',utc=True).tz_convert('Asia/Seoul').tz_localize(None).normalize()
     return sorted(set(d for d in dates if day < d <= end))
 
+def read_key(keyfile):
+    """키만 담긴 파일 또는 KRX_API_KEY=... 형식의 .env 파일에서 인증키를 읽는다."""
+    text=Path(keyfile).read_text(encoding='utf-8-sig')
+    for line in text.splitlines():
+        name,sep,value=line.partition('=')
+        if sep and name.strip()=='KRX_API_KEY':
+            return value.strip().strip('"\'')
+    return text.strip()
+
 def market_dates(first, keyfile, cache):
     days=sessions_after(first)
     cache.mkdir(exist_ok=True,parents=True)
@@ -29,7 +38,7 @@ def market_dates(first, keyfile, cache):
         path=cache / (date.strftime('%Y%m%d')+'.parquet')
         if path.exists():
             return pd.read_parquet(path)
-        key=Path(keyfile).read_text(encoding='utf-8-sig').strip()
+        key=read_key(keyfile)
         tables=[]
         for market in ('stk','ksq'):
             response=requests.get(f'https://data-dbg.krx.co.kr/svc/apis/sto/{market}_bydd_trd',
